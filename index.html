@@ -1,12 +1,698 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Jens Tennis Tracker 🎾</title>
-<!-- Content same as above document -->
-</head>
-<body>
-<p>Your Jens Tennis Tracker webpage is ready!</p>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Jens Tennis Tracker 🎾</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --green: #3fa34d;
+        --navy: #1e2a3a;
+        --bg: #f5f7fb;
+        --card-bg: #ffffff;
+        --text-primary: #1e2a3a;
+        --text-muted: #5c6470;
+        --border-radius: 18px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Montserrat", sans-serif;
+        background: var(--bg);
+        color: var(--text-primary);
+        min-height: 100vh;
+        display: flex;
+        background-image: radial-gradient(
+            circle at 0% 0%,
+            rgba(63, 163, 77, 0.12),
+            transparent 55%
+          ),
+          radial-gradient(circle at 100% 100%, rgba(30, 42, 58, 0.12), transparent 55%);
+      }
+
+      h1,
+      h2,
+      h3 {
+        margin: 0;
+        font-weight: 700;
+      }
+
+      .app-shell {
+        display: grid;
+        grid-template-columns: 320px 1fr;
+        width: 100%;
+      }
+
+      .sidebar {
+        background: var(--navy);
+        color: #fff;
+        padding: 32px 28px;
+        display: flex;
+        flex-direction: column;
+        gap: 32px;
+      }
+
+      .sidebar-header h1 {
+        font-size: 1.75rem;
+        letter-spacing: 0.02em;
+      }
+
+      .sidebar-header p {
+        margin-top: 6px;
+        font-size: 0.9rem;
+        opacity: 0.85;
+      }
+
+      .stat-card {
+        background: rgba(255, 255, 255, 0.08);
+        padding: 20px;
+        border-radius: var(--border-radius);
+        display: grid;
+        gap: 18px;
+      }
+
+      .stat-card h2 {
+        font-size: 0.95rem;
+        font-weight: 600;
+        opacity: 0.9;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+
+      .stat-grid {
+        display: grid;
+        gap: 12px;
+      }
+
+      .stat-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 0.95rem;
+      }
+
+      .stat-item strong {
+        font-size: 1.1rem;
+      }
+
+      .total-input {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .total-input label {
+        font-size: 0.85rem;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+
+      .total-input input {
+        border-radius: 12px;
+        border: none;
+        padding: 10px 14px;
+        font-size: 1rem;
+      }
+
+      .main {
+        padding: 36px 48px;
+        display: flex;
+        flex-direction: column;
+        gap: 28px;
+      }
+
+      .controls {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+        align-items: center;
+      }
+
+      button,
+      .button {
+        background: var(--green);
+        color: #fff;
+        border: none;
+        border-radius: 999px;
+        padding: 12px 22px;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        cursor: pointer;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      button:hover,
+      .button:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 10px 20px rgba(63, 163, 77, 0.25);
+      }
+
+      button.secondary {
+        background: rgba(30, 42, 58, 0.08);
+        color: var(--navy);
+      }
+
+      .card {
+        background: var(--card-bg);
+        border-radius: var(--border-radius);
+        padding: 28px;
+        box-shadow: 0 20px 45px rgba(30, 42, 58, 0.08);
+      }
+
+      .card h2 {
+        margin-bottom: 18px;
+      }
+
+      form {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 16px 22px;
+      }
+
+      label {
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: var(--text-muted);
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        display: block;
+        margin-bottom: 6px;
+      }
+
+      input,
+      select,
+      textarea {
+        width: 100%;
+        padding: 12px 14px;
+        border-radius: 14px;
+        border: 1px solid rgba(30, 42, 58, 0.12);
+        font-size: 1rem;
+        font-family: inherit;
+        color: var(--text-primary);
+        background: #fff;
+      }
+
+      textarea {
+        resize: vertical;
+        min-height: 80px;
+      }
+
+      .form-actions {
+        grid-column: 1 / -1;
+        display: flex;
+        gap: 12px;
+        justify-content: flex-end;
+      }
+
+      .table-wrapper {
+        overflow: auto;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 880px;
+      }
+
+      thead {
+        background: rgba(30, 42, 58, 0.05);
+      }
+
+      th,
+      td {
+        padding: 14px 16px;
+        text-align: left;
+        font-size: 0.95rem;
+        border-bottom: 1px solid rgba(30, 42, 58, 0.08);
+      }
+
+      th {
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        font-size: 0.75rem;
+        color: var(--text-muted);
+      }
+
+      tbody tr:hover {
+        background: rgba(63, 163, 77, 0.08);
+      }
+
+      .empty-state {
+        padding: 28px;
+        text-align: center;
+        color: var(--text-muted);
+        font-weight: 500;
+      }
+
+      @media (max-width: 1000px) {
+        .app-shell {
+          grid-template-columns: 1fr;
+        }
+
+        .sidebar {
+          flex-direction: row;
+          align-items: center;
+          justify-content: space-between;
+          flex-wrap: wrap;
+        }
+
+        .main {
+          padding: 28px 24px 48px;
+        }
+      }
+
+      @media (max-width: 680px) {
+        .sidebar {
+          gap: 18px;
+        }
+
+        .sidebar-header {
+          flex: 1;
+        }
+
+        .app-shell {
+          flex-direction: column;
+        }
+
+        table {
+          min-width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="sidebar-header">
+          <h1>Jens Tennis Tracker</h1>
+          <p>Road to 3.0!</p>
+        </div>
+        <div class="stat-card">
+          <h2>Dashboard Summary</h2>
+          <div class="total-input">
+            <label for="totalLessons">Total lessons purchased</label>
+            <input
+              type="number"
+              id="totalLessons"
+              min="1"
+              step="1"
+              placeholder="e.g. 10"
+            />
+          </div>
+          <div class="stat-grid">
+            <div class="stat-item">
+              <span>Completed</span>
+              <strong id="completedCount">0</strong>
+            </div>
+            <div class="stat-item">
+              <span>Remaining</span>
+              <strong id="remainingCount">0</strong>
+            </div>
+            <div class="stat-item">
+              <span>Total court fees</span>
+              <strong id="totalFees">$0.00</strong>
+            </div>
+          </div>
+        </div>
+      </aside>
+      <main class="main">
+        <section class="card">
+          <h2 id="formTitle">Log a new session</h2>
+          <form id="sessionForm">
+            <div>
+              <label for="sessionDate">Date</label>
+              <input type="date" id="sessionDate" name="sessionDate" required />
+            </div>
+            <div>
+              <label for="startTime">Start time</label>
+              <input type="time" id="startTime" name="startTime" required />
+            </div>
+            <div>
+              <label for="endTime">End time</label>
+              <input type="time" id="endTime" name="endTime" required />
+            </div>
+            <div>
+              <label for="location">Location</label>
+              <input
+                type="text"
+                id="location"
+                name="location"
+                placeholder="Club / venue"
+                required
+              />
+            </div>
+            <div>
+              <label for="courtName">Court name</label>
+              <input
+                type="text"
+                id="courtName"
+                name="courtName"
+                placeholder="Court 3"
+                required
+              />
+            </div>
+            <div>
+              <label for="courtFee">Court fee (optional)</label>
+              <input
+                type="number"
+                id="courtFee"
+                name="courtFee"
+                min="0"
+                step="0.01"
+                placeholder="0.00"
+              />
+            </div>
+            <div>
+              <label for="clockedBy">Clocked by</label>
+              <select id="clockedBy" name="clockedBy" required>
+                <option value="" disabled selected>Select person</option>
+                <option>Jens</option>
+                <option>Coach Leong</option>
+              </select>
+            </div>
+            <div style="grid-column: 1 / -1">
+              <label for="notes">Notes / remarks</label>
+              <textarea
+                id="notes"
+                name="notes"
+                placeholder="Optional match highlights or focus areas"
+              ></textarea>
+            </div>
+            <div class="form-actions">
+              <button type="submit" id="submitButton">Add session</button>
+              <button type="button" class="secondary" id="resetButton">Clear</button>
+            </div>
+          </form>
+        </section>
+        <section class="card">
+          <div class="controls">
+            <h2 style="flex: 1">Session log</h2>
+            <button type="button" id="addNewButton">New session</button>
+          </div>
+          <div class="table-wrapper" id="tableWrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Time</th>
+                  <th>Duration</th>
+                  <th>Location</th>
+                  <th>Court</th>
+                  <th>Court fee</th>
+                  <th>Clocked by</th>
+                  <th>Notes</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="sessionsBody"></tbody>
+            </table>
+          </div>
+          <div class="empty-state" id="emptyState" hidden>
+            No sessions yet. Add your first lesson above!
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <template id="sessionRowTemplate">
+      <tr>
+        <td data-field="date"></td>
+        <td data-field="time"></td>
+        <td data-field="duration"></td>
+        <td data-field="location"></td>
+        <td data-field="court"></td>
+        <td data-field="fee"></td>
+        <td data-field="clockedBy"></td>
+        <td data-field="notes"></td>
+        <td>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap">
+            <button type="button" class="secondary" data-action="edit">Edit</button>
+            <button type="button" class="secondary" data-action="delete">Delete</button>
+          </div>
+        </td>
+      </tr>
+    </template>
+
+    <script>
+      const STORAGE_KEYS = {
+        SESSIONS: "jens-tennis-sessions",
+        TOTAL: "jens-tennis-total-lessons",
+      };
+
+      const sessionForm = document.getElementById("sessionForm");
+      const submitButton = document.getElementById("submitButton");
+      const resetButton = document.getElementById("resetButton");
+      const addNewButton = document.getElementById("addNewButton");
+      const formTitle = document.getElementById("formTitle");
+      const totalLessonsInput = document.getElementById("totalLessons");
+      const sessionsBody = document.getElementById("sessionsBody");
+      const emptyState = document.getElementById("emptyState");
+      const tableWrapper = document.getElementById("tableWrapper");
+
+      const completedCountEl = document.getElementById("completedCount");
+      const remainingCountEl = document.getElementById("remainingCount");
+      const totalFeesEl = document.getElementById("totalFees");
+
+      const sessionRowTemplate = document.getElementById("sessionRowTemplate");
+
+      let sessions = [];
+      let editingSessionId = null;
+
+      function generateId() {
+        if (window.crypto && typeof window.crypto.randomUUID === "function") {
+          return window.crypto.randomUUID();
+        }
+        return `session-${Date.now()}-${Math.random().toString(16).slice(2)}`;
+      }
+
+      function loadState() {
+        try {
+          const storedSessions = JSON.parse(localStorage.getItem(STORAGE_KEYS.SESSIONS));
+          if (Array.isArray(storedSessions)) {
+            sessions = storedSessions;
+          }
+        } catch (error) {
+          console.warn("Unable to read stored sessions", error);
+        }
+
+        const storedTotal = localStorage.getItem(STORAGE_KEYS.TOTAL);
+        if (storedTotal) {
+          totalLessonsInput.value = storedTotal;
+        }
+      }
+
+      function saveSessions() {
+        localStorage.setItem(STORAGE_KEYS.SESSIONS, JSON.stringify(sessions));
+      }
+
+      function saveTotalLessons(value) {
+        localStorage.setItem(STORAGE_KEYS.TOTAL, value);
+      }
+
+      function clearTotalLessons() {
+        localStorage.removeItem(STORAGE_KEYS.TOTAL);
+      }
+
+      function formatCurrency(amount) {
+        if (!amount) return "$0.00";
+        return Number(amount).toLocaleString(undefined, {
+          style: "currency",
+          currency: "USD",
+        });
+      }
+
+      function calculateDuration(start, end) {
+        if (!start || !end) return "-";
+        const [startHours, startMinutes] = start.split(":").map(Number);
+        const [endHours, endMinutes] = end.split(":").map(Number);
+        const startDate = new Date(0, 0, 0, startHours, startMinutes);
+        const endDate = new Date(0, 0, 0, endHours, endMinutes);
+        let diffMs = endDate - startDate;
+        if (diffMs < 0) {
+          // assume end time is on next day
+          diffMs += 24 * 60 * 60 * 1000;
+        }
+        const diffMinutes = Math.round(diffMs / 60000);
+        const hours = Math.floor(diffMinutes / 60);
+        const minutes = diffMinutes % 60;
+        if (hours === 0) {
+          return `${minutes} min`;
+        }
+        if (minutes === 0) {
+          return `${hours} hr${hours > 1 ? "s" : ""}`;
+        }
+        return `${hours} hr${hours > 1 ? "s" : ""} ${minutes} min`;
+      }
+
+      function updateDashboard() {
+        const completed = sessions.length;
+        const totalLessons = Number(totalLessonsInput.value) || 0;
+        const remaining = Math.max(totalLessons - completed, 0);
+        const totalFees = sessions.reduce((sum, session) => {
+          const fee = Number(session.courtFee);
+          return sum + (isNaN(fee) ? 0 : fee);
+        }, 0);
+
+        completedCountEl.textContent = completed;
+        remainingCountEl.textContent = totalLessons ? remaining : "-";
+        totalFeesEl.textContent = formatCurrency(totalFees);
+      }
+
+      function renderSessions() {
+        sessionsBody.innerHTML = "";
+        if (sessions.length === 0) {
+          emptyState.hidden = false;
+          tableWrapper.style.display = "none";
+          return;
+        }
+
+        emptyState.hidden = true;
+        tableWrapper.style.display = "block";
+
+        sessions
+          .slice()
+          .sort((a, b) => new Date(b.date) - new Date(a.date))
+          .forEach((session) => {
+            const row = sessionRowTemplate.content.cloneNode(true);
+            row.querySelector('[data-field="date"]').textContent = new Date(
+              session.date
+            ).toLocaleDateString();
+            row.querySelector('[data-field="time"]').textContent = `${session.startTime} – ${session.endTime}`;
+            row.querySelector('[data-field="duration"]').textContent = calculateDuration(
+              session.startTime,
+              session.endTime
+            );
+            row.querySelector('[data-field="location"]').textContent = session.location;
+            row.querySelector('[data-field="court"]').textContent = session.courtName;
+            row.querySelector('[data-field="fee"]').textContent = session.courtFee
+              ? formatCurrency(session.courtFee)
+              : "—";
+            row.querySelector('[data-field="clockedBy"]').textContent = session.clockedBy;
+            row.querySelector('[data-field="notes"]').textContent = session.notes || "";
+
+            const rowElement = row.querySelector("tr");
+            rowElement.dataset.id = session.id;
+
+            rowElement
+              .querySelector('[data-action="edit"]')
+              .addEventListener("click", () => startEditingSession(session.id));
+            rowElement
+              .querySelector('[data-action="delete"]')
+              .addEventListener("click", () => deleteSession(session.id));
+
+            sessionsBody.appendChild(rowElement);
+          });
+      }
+
+      function resetForm() {
+        sessionForm.reset();
+        document.getElementById("clockedBy").selectedIndex = 0;
+        editingSessionId = null;
+        formTitle.textContent = "Log a new session";
+        submitButton.textContent = "Add session";
+        addNewButton.disabled = false;
+      }
+
+      function startEditingSession(id) {
+        const session = sessions.find((entry) => entry.id === id);
+        if (!session) return;
+
+        editingSessionId = id;
+        formTitle.textContent = "Edit session";
+        submitButton.textContent = "Save changes";
+        addNewButton.disabled = true;
+
+        document.getElementById("sessionDate").value = session.date;
+        document.getElementById("startTime").value = session.startTime;
+        document.getElementById("endTime").value = session.endTime;
+        document.getElementById("location").value = session.location;
+        document.getElementById("courtName").value = session.courtName;
+        document.getElementById("courtFee").value = session.courtFee || "";
+        document.getElementById("clockedBy").value = session.clockedBy;
+        document.getElementById("notes").value = session.notes || "";
+
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function deleteSession(id) {
+        const confirmation = confirm("Delete this session? This cannot be undone.");
+        if (!confirmation) return;
+
+        sessions = sessions.filter((session) => session.id !== id);
+        saveSessions();
+        renderSessions();
+        updateDashboard();
+
+        if (editingSessionId === id) {
+          resetForm();
+        }
+      }
+
+      sessionForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const formData = new FormData(sessionForm);
+        const payload = {
+          id: editingSessionId ?? generateId(),
+          date: formData.get("sessionDate"),
+          startTime: formData.get("startTime"),
+          endTime: formData.get("endTime"),
+          location: formData.get("location").trim(),
+          courtName: formData.get("courtName").trim(),
+          courtFee: formData.get("courtFee") || "",
+          clockedBy: formData.get("clockedBy"),
+          notes: formData.get("notes").trim(),
+        };
+
+        if (editingSessionId) {
+          sessions = sessions.map((session) => (session.id === editingSessionId ? payload : session));
+        } else {
+          sessions.push(payload);
+        }
+
+        saveSessions();
+        renderSessions();
+        updateDashboard();
+        resetForm();
+      });
+
+      resetButton.addEventListener("click", resetForm);
+      addNewButton.addEventListener("click", resetForm);
+
+      function handleTotalLessonsChange() {
+        const value = totalLessonsInput.value.trim();
+        if (value && Number(value) > 0) {
+          saveTotalLessons(value);
+        } else {
+          clearTotalLessons();
+        }
+        updateDashboard();
+      }
+
+      totalLessonsInput.addEventListener("change", handleTotalLessonsChange);
+      totalLessonsInput.addEventListener("input", handleTotalLessonsChange);
+
+      function init() {
+        loadState();
+        renderSessions();
+        updateDashboard();
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", init);
+      } else {
+        init();
+      }
+    </script>
+  </body>
 </html>
